@@ -10,8 +10,14 @@ for i in idx: best[i]['w'] = jiwer.wer(best[i]['ref'], best[i]['hyp'] or '∅')
 random.seed(0)
 voice = [i for i in idx if best[i]['source'].startswith(('whatsapp', 'shorts'))]
 media = [i for i in idx if best[i]['source'].startswith('media')]
-good = [i for i in voice if best[i]['w'] <= 0.2]; mid = [i for i in voice if 0.2 < best[i]['w'] <= 0.6]; bad = [i for i in voice if best[i]['w'] > 0.6]
-pick = random.sample(good, min(8, len(good))) + random.sample(mid, min(10, len(mid))) + random.sample(bad, min(7, len(bad))) + random.sample(media, min(n - 25, len(media)))
+phone = [i for i in idx if best[i]['source'] == 'phone_1']
+def strat(pool, g, m, b):
+    good = [i for i in pool if best[i]['w'] <= 0.2]; mid = [i for i in pool if 0.2 < best[i]['w'] <= 0.6]; bad = [i for i in pool if best[i]['w'] > 0.6]
+    return random.sample(good, min(g, len(good))) + random.sample(mid, min(m, len(mid))) + random.sample(bad, min(b, len(bad)))
+if phone:  # night 3: phone_1 + voice, no media
+    pick = strat(phone, 4, 5, 3) + strat(voice, 5, 8, 5)
+else:
+    pick = strat(voice, 8, 10, 7) + random.sample(media, min(n - 25, len(media)))
 hdr = '| # | source | reference | best |' + (' other |' if other else '') + ' WER |'
 print(hdr); print('|' + '---|' * (hdr.count('|') - 1))
 for k, i in enumerate(pick, 1):

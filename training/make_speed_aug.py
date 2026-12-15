@@ -1,13 +1,13 @@
 """Offline speed perturbation (resample-style: tempo+pitch, like Kaldi/NeMo speed aug) for voice rows.
 Usage: make_speed_aug.py <in_train.jsonl> <out_train.jsonl> <aug_dir> [rates=0.9,1.1]
-out = all input rows (once) + for each voice row (whatsapp*/shorts) one copy per rate."""
+out = all input rows (once) + for each voice row (whatsapp*/shorts/phone_1) one copy per rate."""
 import sys, json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 inp, out, adir = sys.argv[1:4]; rates = [float(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '0.9,1.1').split(',')]
 rows = [json.loads(l) for l in open(inp)]
 jobs = []
 for r in rows:
-    if r['source'].startswith('whatsapp') or r['source'] == 'shorts':
+    if r['source'].startswith('whatsapp') or r['source'] in ('shorts', 'phone_1'):
         for s in rates:
             dst = os.path.join(adir, f'sp{s}', r['audio'] + '.wav')
             jobs.append((r, s, dst))
