@@ -3,8 +3,8 @@
 How we built a speech recognizer for one person whose speech strangers find hard to understand: a young Hebrew speaker
 with Down syndrome. Her family understands her; the goal is that friends reading her WhatsApp voice notes, a bus driver
 or a cashier can understand her too. The model runs on her phone (see
-[atypical-speech-keyboard](../atypical-speech-keyboard)). Labels come from family and friends in
-[speech-labeling-app](../speech-labeling-app).
+[atypical-speech-keyboard](https://github.com/akiva-skolnik/atypical-speech-keyboard)). Labels come from family and friends in
+[speech-labeling-app](https://github.com/akiva-skolnik/speech-labeling-app).
 
 This repo is the recipe: data preparation, fine-tuning, evaluation, export to the phone, the weekly phone → labeling
 loop, and how we ran the training nights with an AI agent ([Claude Code](https://claude.com/claude-code)) doing the work.
