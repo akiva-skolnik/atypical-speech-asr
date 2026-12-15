@@ -54,7 +54,7 @@ results myself on recordings you haven't seen.
 ## Ideas (you decide; data is usually the bottleneck)
 - More real-use data, upweighted (watch the novel subset for overfitting).
 - Mild channel augmentation that keeps the voice intact (`tools/augment.py`; no pitch shift, no heavy masking).
-- Weight averaging of runs on the same data.
+- Weight averaging of runs on the same data (not just checkpoints).
 - Out-of-fold predictions to find bad labels (a model can't find bad labels in its own training data).
 - A learning curve (50/75/100% of the data) to see whether more labeling still pays.
 

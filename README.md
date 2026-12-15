@@ -27,11 +27,11 @@ notes still have a few wrong words, mostly near-homophones and names.
   (NVIDIA Parakeet TDT 0.6B, Hebrew). Full fine-tune with NeMo, LR 2e-4, 3000 steps, batch 2×8, bf16, on one 24 GB GPU
   (~80 min).
 - **Data:** her WhatsApp voice notes (most of it), dictation recorded by the phone app, and a few other sources. Each
-  clip labeled by a person, with the model's suggestion as a starting point.
+  clip labeled by a person, with the model's suggestion as a starting point (starting from the day we got a useful model).
 - **What helped:** see [docs/LESSONS.md](docs/LESSONS.md). Mainly real-use recordings (75 phone dictations cut phone
   error from 0.40 to 0.24), speed perturbation, and averaging the weights of runs on the same data ("soups").
 - **On the phone:** exported to sherpa-onnx int8 (MatMul only). Same accuracy as on the GPU, about 1 s for a 5 s
-  utterance on a 2018 phone.
+  utterance on a 2018 S9+ phone.
 
 ## Scripts
 
@@ -55,7 +55,7 @@ our cloud instance (`/opt/dlami/nvme`, `/data/dataset`): read them before runnin
 
 ## Training with Claude
 
-We didn't train by hand. We rented a GPU instance for a night, gave Claude Code a written brief, and read its report
+You don't have to train by hand. We rented a GPU instance for a night, gave Claude Code a written brief, and read its report
 in the morning. That's how a family without an ML engineer on call can keep improving the model.
 - [docs/claude_brief_template.md](docs/claude_brief_template.md): the brief: goal, data, rules for honest measurement,
   how to run the night, what to report.

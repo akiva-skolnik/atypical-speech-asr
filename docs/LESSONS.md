@@ -41,8 +41,6 @@ From three overnight training sessions and two weeks of real use, for one speake
   in memory (~1 GB) all day.
 - **Samsung turns accessibility services off after a force-stop.** With `WRITE_SECURE_SETTINGS` (granted once over adb)
   the app turns its own service back on.
-- **USB "File transfer" mode is enough** for the weekly sync, so parental controls that block developer options don't
-  get in the way.
 
 ## Working with an agent overnight
 - A written brief with fixed evaluation rules made the nights comparable and honest. Most rules in the template were
