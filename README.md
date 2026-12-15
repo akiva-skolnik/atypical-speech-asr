@@ -42,8 +42,8 @@ notes still have a few wrong words, mostly near-homophones and names.
 | Text normalization used for training and scoring | `training/hebrew_text_norm.py` |
 | Augmentation (speed copies; mild channel effects: phone-mic EQ, room, Opus, noise) | `training/make_speed_aug.py`, `tools/augment.py` |
 | Train | `training/run_nemo.sh` |
-| Weight averaging ("soup") | `training/soup.py`, `training/avg_ckpts.py` |
-| Evaluate (WER/CER per source, voice subset) | `training/eval_nemo.py`, `training/voice_score.py`, `training/eval_summary.py` |
+| Weight averaging ("soup") | `training/soup.py` |
+| Evaluate (WER/CER per source, voice subset) | `training/eval_nemo.py`, `training/score_runs.py` |
 | Transcribe with confidence (word entropy, beam n-best) | `training/transcribe_conf.py` |
 | Review pages (audio players, sorted by confidence) | `training/build_review_conf_html.py`, `training/report_html.py` |
 | Export for the phone + check | `tools/export_sherpa_onnx.py` (`--check`), `tools/score_phone_bench.py` |

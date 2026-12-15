@@ -14,7 +14,7 @@ phone = [i for i in idx if best[i]['source'] == 'phone_1']
 def strat(pool, g, m, b):
     good = [i for i in pool if best[i]['w'] <= 0.2]; mid = [i for i in pool if 0.2 < best[i]['w'] <= 0.6]; bad = [i for i in pool if best[i]['w'] > 0.6]
     return random.sample(good, min(g, len(good))) + random.sample(mid, min(m, len(mid))) + random.sample(bad, min(b, len(bad)))
-if phone:  # night 3: phone_1 + voice, no media
+if phone:  # phone_1 + voice, no media
     pick = strat(phone, 4, 5, 3) + strat(voice, 5, 8, 5)
 else:
     pick = strat(voice, 8, 10, 7) + random.sample(media, min(n - 25, len(media)))

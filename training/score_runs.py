@@ -1,8 +1,8 @@
-"""Night-3 main table from eval_nemo.py jsons.
-usage: n3_score.py <train_ref.jsonl> <name>=<eval.json>[,<long_eval.json>] ...
-Groups: voice (whatsapp*/shorts, pinned night-1 list), phone (pinned eval_phone.txt), long (long_eval >15 s),
+"""The main results table, one line per model, from eval_nemo.py jsons.
+usage: score_runs.py <train_ref.jsonl> <name>=<eval.json>[,<long_eval.json>] ...
+Groups: voice (whatsapp*/shorts), phone (the pinned eval_phone.txt split), long (long_eval > 15 s),
 pool = voice+phone+long; novel/rep = pool clips whose normalized ref does (not) occur among the normalized
-texts of <train_ref.jsonl> (fixed reference: n3_long/train.jsonl, all sources). usable = share of clips with CER <= 0.15.
+texts of <train_ref.jsonl> (use one fixed training manifest so runs stay comparable). usable = share of clips with CER <= 0.15.
 Prints one line per model: WER/CER/usable% per group, and media/all WER (secondary)."""
 import sys, json, os
 sys.path.insert(0, os.path.dirname(__file__))

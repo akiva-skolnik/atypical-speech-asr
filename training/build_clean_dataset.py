@@ -4,7 +4,7 @@
 Layout written to --output (this is what you upload to S3 and pass as --audio-root):
 
     <output>/dataset.jsonl        {"audio": "<top>/<rel path>", "sentence": "...", "duration": sec}
-    <output>/<top>/<rel path>     the audio files (copied, never the 192 kHz re-conversions)
+    <output>/<top>/<rel path>     the audio files (copied, originals preferred)
     <output>/build_report.json    counts, dropped rows, duplicates
 
 Each top folder is mapped to the directory holding its ORIGINAL audio (see --map). Rows can also
@@ -13,7 +13,7 @@ lives under --extra-audio-root/<top>/<rel>.
 
 Duplicates are detected by audio content (MD5), because the same recording often exists under
 several names/folders. The first occurrence wins; --prefer-top lists folders that win ties
-(e.g. whatsapp_4 over the re-converted shorts copies).
+(e.g. the folder with the original recordings).
 """
 
 import argparse

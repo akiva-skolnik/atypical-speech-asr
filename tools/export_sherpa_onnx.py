@@ -4,7 +4,7 @@
 Writes to --out:
   encoder.onnx (+ .data), decoder.onnx, joiner.onnx   fp32 (NeMo per-module export)
   encoder.int8.onnx, decoder.int8.onnx, joiner.int8.onnx   dynamic int8, MatMul only, per-channel
-                                                           (night 2: quantizing Conv cost +3.5 WER points)
+                                                           (quantizing the Conv layers too cost 3.5 WER points)
   tokens.txt
 
 Follows sherpa-onnx's scripts/nemo/parakeet-tdt-0.6b-v2/export_onnx.py: separate encoder/decoder/joiner and the

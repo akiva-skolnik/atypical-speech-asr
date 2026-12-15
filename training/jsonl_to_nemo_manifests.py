@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""dataset.jsonl -> NeMo train/eval manifests in one step (replaces create_hf_asr_dataset.py +
-export_hf_asr_to_nemo_manifests.py for NeMo training). Needs only the stdlib and ffmpeg.
+"""dataset.jsonl -> NeMo train/eval manifests. Needs only the standard library and ffmpeg.
 
 Input rows: {"audio": "<top>/<rel>", "sentence": "...", "duration": sec}. Paths are relative to
 --audio-root (default: the dataset's folder).
@@ -22,7 +21,7 @@ source and audio for per-source breakdowns), eval_audio.txt, summary.json.
 
 Example:
   python training/jsonl_to_nemo_manifests.py --dataset /data/dataset/dataset.jsonl \
-      --output-dir /opt/dlami/nvme/manifests/v7 --audio-cache-dir /opt/dlami/nvme/audio_16k \
+      --output-dir /opt/dlami/nvme/manifests/run1 --audio-cache-dir /opt/dlami/nvme/audio_16k \
       --eval-ratio 0.15 --min-sec 1 --max-sec 15 --exclude-top-folder media
 """
 
@@ -40,7 +39,7 @@ from hebrew_text_norm import norm as full_norm  # noqa: E402
 
 import re  # noqa: E402
 
-_LIGHT_STRIP = re.compile(r"[֑-ׇ‎‏‪-‮]")
+_LIGHT_STRIP = re.compile(r"[\u0591-\u05c7\u200e\u200f\u202a-\u202e]")
 
 
 def light_norm(text: str) -> str:

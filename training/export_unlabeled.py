@@ -9,7 +9,7 @@ A file counts as labeled when any of these hold:
 
 Example:
   python training/export_unlabeled.py --dataset ../dataset/dataset.jsonl \
-      --source ../whatsapp_5 --source ../whatsapp_6 --source ../whatsapp_7 \
+      --source ../whatsapp_1 --source ../whatsapp_2 \
       --labels-db apps/labeling_app/data/labels_30_11_26.db --out ../unlabeled
 """
 

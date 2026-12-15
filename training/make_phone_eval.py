@@ -1,4 +1,4 @@
-"""Pinned phone_1 eval split (night 3): phone_1 rows with md5('phone'+audio) % 100 < 40.
+"""Pinned eval split of the phone-app recordings: phone_1 rows with md5('phone'+audio) % 100 < 40.
 Usage: make_phone_eval.py <dataset.jsonl> <out eval_phone.txt> [<base eval list> <out combined list>]"""
 import sys, json, hashlib
 rows = [json.loads(l) for l in open(sys.argv[1])]

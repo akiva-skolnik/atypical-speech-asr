@@ -9,7 +9,7 @@ needed; --via adb uses adb instead). Run from the repo root. It:
 3. Copies WhatsApp voice notes from the newest week folders that we don't have yet.
 4. Decides whose each note is, best source first:
    - the app's WhatsApp bridge logs WhatsApp's own "sent by me" flag for every note it sees
-     (files/wa_notes.jsonl, from Dec 15): exact;
+     (files/wa_notes.jsonl): exact;
    - with --backup, the WhatsApp backup on the phone (msgstore.db.crypt15, decrypted with the key in WA_KEY_FILE): exact,
      and it adds chat names and context to the labeling cards;
    - otherwise the app's watcher guess (files/whatsapp/log.jsonl, ~97% right): used, but reported as unconfirmed.
@@ -105,7 +105,7 @@ def wsl_path(p):
 
 
 def transcribe(paths):
-    """{name: (text, log-prob score)} with the night-3 model on the laptop (WSL + sherpa-onnx). Empty on failure."""
+    """{name: (text, log-prob score)} with the current model on this computer (sherpa-onnx). Empty on failure."""
     if not paths:
         return {}
     tmp = tempfile.mkdtemp(prefix="sherpa_", dir=ROOT)
@@ -201,11 +201,6 @@ def main():
     # 4. Whose is each note?
     exact = {}  # sha256 hex -> from_me (bridge)
     text = phone.read(f"{APP}/wa_notes.jsonl")
-    if text is None and a.via == "adb":  # before Dec 15 the list was in app-private storage
-        try:
-            text = phone._adb("shell", f"run-as {_env.APP_ID} cat files/wa/notes.jsonl")
-        except FileNotFoundError:
-            text = None
     for line in (text or "").splitlines():
         if line.strip().startswith("{"):
             r = json.loads(line)
@@ -290,7 +285,7 @@ def main():
                 rows = []
                 for p in hers_files:
                     n, wk = os.path.basename(p), os.path.basename(os.path.dirname(p))
-                    chat = (watcher.get(n, {}).get("chat") or "").strip("‎‏‪‬ ")
+                    chat = (watcher.get(n, {}).get("chat") or "").strip("\u200e\u200f\u202a\u202c ")
                     if chat:
                         rows.append((f"{top}/{wk}/{n}", "sent", chat))
                 c.executemany("INSERT OR IGNORE INTO wa_meta (file, direction, chat_name) VALUES (?, ?, ?)", rows)

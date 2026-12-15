@@ -1,22 +1,15 @@
 #!/usr/bin/env python3
 """Labeling-app DB -> dataset rows {"audio": "<top>/<rel>", "sentence"} for build_clean_dataset.py --extra-jsonl.
 
-Keeps rows with text that are not marked "not her" or "skip". App paths are relative to an audio
-root without the top folder (old per-folder DBs) or start with it (merged labels_all.db:
-"whatsapp_6/..."); either way they are resolved against the --source dirs (top = dir name).
+Keeps rows with text that are not marked "not the speaker" or "skip". Clip paths in the DB are
+"<top>/<rel>" (e.g. "whatsapp_2/202650/x.opus") and are resolved against the --source dirs (top = dir name).
+Rows whose audio is already in the dataset under another name are dropped later by build_clean_dataset.py
+(content check).
 
-Merged DB (run from the folder that holds the recordings):
-  python scripts/training/labels_db_to_jsonl.py --labels-db scripts/apps/labeling_app/data/labels_all.db \
-      --source whatsapp_5 --source whatsapp_6 --source whatsapp_7 --source whatsapp_8 \
-      --top whatsapp_5 --top whatsapp_6 --top whatsapp_7 --top whatsapp_8 \
-      --out scripts/data/manifests/whatsapp_5_8_labels.jsonl
-Consumed rows are included too: duplicates of audio already in the dataset (e.g. whatsapp_5/shorts
-== whatsapp_4/3|4) are dropped later by build_clean_dataset.py's content check.
-
-Example:
-  python training/labels_db_to_jsonl.py --labels-db apps/labeling_app/data/labels_30_11_26-2.db \
-      --source ../whatsapp_5 --source ../whatsapp_6 --source ../whatsapp_7 \
-      --out data/manifests/whatsapp_5_6_7_labels.jsonl
+Example (run from the folder that holds the recordings):
+  python labels_db_to_jsonl.py --labels-db ../speech-labeling-app/data/labels.db \
+      --source whatsapp_1 --source whatsapp_2 --source phone_1 \
+      --top whatsapp_1 --top whatsapp_2 --top phone_1 --out labels.jsonl
 """
 
 import argparse

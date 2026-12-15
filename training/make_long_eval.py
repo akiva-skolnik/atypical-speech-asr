@@ -1,6 +1,6 @@
 """Hold out long voice clips as long_eval and write train manifests without them (optionally without media/media2).
 Usage: make_long_eval.py <in_train.jsonl> <long_eval_dir> <out_train.jsonl> [--nomedia]
-long_eval = voice rows (whatsapp*/shorts) with duration > 15 s and md5('long'+audio) % 100 < 25 (night 2: 24 clips, 7.9 min).
+long_eval = voice rows (whatsapp*/shorts) with duration > 15 s and md5('long'+audio) % 100 < 25.
 For speed-aug manifests the held-out clips' 0.9x/1.1x copies are dropped too (they share 'audio')."""
 import sys, json, hashlib, os
 inp, ledir, out = sys.argv[1:4]; nomedia = '--nomedia' in sys.argv
